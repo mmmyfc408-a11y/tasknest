@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f4f7fb">
+  <meta name="description" content="A simple, thoughtful task manager for study, work, and everyday life.">
+  <title>TaskNest — Make room for what matters</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <!-- The header contains the small brand mark and the saved theme control. -->
+  <header class="site-header">
+    <a class="brand" href="#main-content" aria-label="TaskNest home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 36 36" role="img">
+          <rect x="2" y="2" width="32" height="32" rx="11" fill="currentColor"></rect>
+          <path d="m10 18 5.1 5.1L26 12.5" fill="none" stroke="white" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path>
+        </svg>
+      </span>
+      <span class="brand-name">task<span>nest</span></span>
+    </a>
+
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false">
+      <span class="theme-toggle__icon" id="theme-icon" aria-hidden="true">☾</span>
+      <span id="theme-label">Dark mode</span>
+    </button>
+  </header>
+
+  <main class="page-shell" id="main-content">
+    <!-- Intro and primary action make it easy to start a new task. -->
+    <section class="page-intro" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> YOUR SPACE TO GET THINGS DONE</p>
+        <h1 id="page-title">A little more <span>in control.</span></h1>
+        <p class="intro-copy">Keep the important things close, and the busywork in its place.</p>
+      </div>
+      <button class="button button--primary new-task-button" id="new-task-button" type="button">
+        <span class="button-plus" aria-hidden="true">+</span> New task
+      </button>
+    </section>
+
+    <!-- Dashboard values are calculated from the task list in JavaScript. -->
+    <section class="dashboard" aria-label="Task summary">
+      <article class="metric-card metric-card--total">
+        <div class="metric-topline"><span class="metric-icon metric-icon--total" aria-hidden="true">▤</span><span class="metric-caption">YOUR LIST</span></div>
+        <p class="metric-value" id="total-count">0</p>
+        <p class="metric-label">Total tasks</p>
+      </article>
+      <article class="metric-card metric-card--completed">
+        <div class="metric-topline"><span class="metric-icon metric-icon--completed" aria-hidden="true">✓</span><span class="metric-caption">DONE &amp; DUSTED</span></div>
+        <p class="metric-value" id="completed-count">0</p>
+        <p class="metric-label">Completed</p>
+      </article>
+      <article class="metric-card metric-card--pending">
+        <div class="metric-topline"><span class="metric-icon metric-icon--pending" aria-hidden="true">◷</span><span class="metric-caption">UP NEXT</span></div>
+        <p class="metric-value" id="pending-count">0</p>
+        <p class="metric-label">Pending</p>
+      </article>
+      <article class="metric-card metric-card--overdue">
+        <div class="metric-topline"><span class="metric-icon metric-icon--overdue" aria-hidden="true">!</span><span class="metric-caption">NEEDS A LOOK</span></div>
+        <p class="metric-value" id="overdue-count">0</p>
+        <p class="metric-label">Overdue</p>
+      </article>
+    </section>
+
+    <!-- Search, filters, and sorting work together without changing saved tasks. -->
+    <section class="task-section" aria-labelledby="tasks-heading">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow eyebrow--small">YOUR DAY, YOUR WAY</p>
+          <h2 id="tasks-heading">Your tasks <span class="task-total-pill" id="visible-count">0</span></h2>
+        </div>
+        <label class="sort-control" for="sort-select">
+          <span>Sort by</span>
+          <select id="sort-select" aria-label="Sort tasks">
+            <option value="dueDate">Due date</option>
+            <option value="priority">Priority</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="filter-panel">
+        <label class="search-box" for="search-input">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 4.2 4.2"></path></svg>
+          <span class="visually-hidden">Search tasks by title</span>
+          <input id="search-input" type="search" placeholder="Search your tasks..." autocomplete="off">
+          <kbd>/</kbd>
+        </label>
+
+        <div class="filter-controls">
+          <label class="filter-select" for="status-filter">
+            <span class="visually-hidden">Filter by status</span>
+            <select id="status-filter">
+              <option value="all">All tasks</option>
+              <option value="active">Active</option>
+              <option value="completed">Completed</option>
+            </select>
+          </label>
+          <label class="filter-select" for="priority-filter">
+            <span class="visually-hidden">Filter by priority</span>
+            <select id="priority-filter">
+              <option value="all">All priorities</option>
+              <option value="High">High priority</option>
+              <option value="Medium">Medium priority</option>
+              <option value="Low">Low priority</option>
+            </select>
+          </label>
+          <label class="filter-select" for="category-filter">
+            <span class="visually-hidden">Filter by category</span>
+            <select id="category-filter">
+              <option value="all">All categories</option>
+              <option value="Study">Study</option>
+              <option value="Work">Work</option>
+              <option value="Personal">Personal</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <ul class="task-list" id="task-list" aria-live="polite" aria-relevant="additions removals text"></ul>
+      <div class="empty-state" id="empty-state" hidden>
+        <span class="empty-state__illustration" aria-hidden="true">✳</span>
+        <h3 id="empty-title">A fresh start.</h3>
+        <p id="empty-copy">Your task list is clear. Add a task when you’re ready.</p>
+        <button class="button button--secondary" id="empty-add-button" type="button">Add your first task</button>
+      </div>
+    </section>
+
+    <footer class="page-footer">
+      <span class="footer-mark" aria-hidden="true">✳</span>
+      <p>A little space for everything on your mind.</p>
+      <span class="local-note"><span aria-hidden="true">●</span> Saved on this device</span>
+    </footer>
+  </main>
+
+  <!-- One reusable dialog handles both creating and editing tasks. -->
+  <dialog class="task-dialog" id="task-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-heading">
+      <div>
+        <p class="eyebrow eyebrow--small">MAKE IT HAPPEN</p>
+        <h2 id="dialog-title">Add a task</h2>
+      </div>
+      <button class="icon-button dialog-close" id="dialog-close" type="button" aria-label="Close task form">×</button>
+    </div>
+
+    <form id="task-form" novalidate>
+      <div class="form-field">
+        <label for="task-title">Task title <span class="required-mark">*</span></label>
+        <input id="task-title" name="title" type="text" maxlength="120" placeholder="e.g. Review lecture notes" required aria-describedby="title-error" autocomplete="off">
+        <span class="field-error" id="title-error"></span>
+      </div>
+
+      <div class="form-field">
+        <label for="task-description">Description <span class="optional-label">OPTIONAL</span></label>
+        <textarea id="task-description" name="description" rows="3" maxlength="500" placeholder="Add a few details to help future you..."></textarea>
+      </div>
+
+      <div class="form-row">
+        <div class="form-field">
+          <label for="task-due-date">Due date <span class="required-mark">*</span></label>
+          <input id="task-due-date" name="dueDate" type="date" required aria-describedby="date-error">
+          <span class="field-error" id="date-error"></span>
+        </div>
+        <div class="form-field">
+          <label for="task-priority">Priority</label>
+          <select id="task-priority" name="priority">
+            <option value="Medium">Medium</option>
+            <option value="High">High</option>
+            <option value="Low">Low</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-field">
+        <label for="task-category">Category</label>
+        <select id="task-category" name="category">
+          <option value="Study">Study</option>
+          <option value="Work">Work</option>
+          <option value="Personal">Personal</option>
+        </select>
+      </div>
+
+      <p class="form-message" id="form-message" role="alert" aria-live="assertive"></p>
+      <div class="dialog-actions">
+        <button class="button button--quiet" id="cancel-button" type="button">Cancel</button>
+        <button class="button button--primary" id="save-button" type="submit">Save task</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
