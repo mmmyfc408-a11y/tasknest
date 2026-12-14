@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-bs-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f4f7fb">
+  <meta name="description" content="Progress statistics for your TaskNest tasks.">
+  <title>Statistics — TaskNest</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="vendor/bootstrap/css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="vendor/bootstrap/js/bootstrap.bundle.min.js" defer></script>
+  <script src="js/common.js" defer></script>
+  <script src="js/stats.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Bootstrap navbar: shared by all four pages; it collapses into a menu button on small screens. -->
+  <nav class="navbar navbar-expand-md site-navbar sticky-top" aria-label="Main navigation">
+    <div class="container site-container">
+      <a class="navbar-brand brand" href="index.html" aria-label="TaskNest home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36">
+            <rect x="2" y="2" width="32" height="32" rx="11" fill="currentColor"></rect>
+            <path d="m10 18 5.1 5.1L26 12.5" fill="none" stroke="white" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path>
+          </svg>
+        </span>
+        <span class="brand-name">task<span>nest</span></span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#main-nav" aria-controls="main-nav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="main-nav">
+        <ul class="navbar-nav mx-md-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Tasks</a></li>
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="stats.html">Statistics</a></li>
+          <li class="nav-item"><a class="nav-link" href="help.html">Help</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+        </ul>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false">
+          <span class="theme-toggle__icon" id="theme-icon" aria-hidden="true">☾</span>
+          <span id="theme-label">Dark mode</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+
+  <main class="page-shell" id="main-content">
+    <section class="page-intro" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> STATISTICS</p>
+        <h1 id="page-title">Your progress <span>at a glance.</span></h1>
+        <p class="intro-copy">Numbers are calculated live from the tasks saved on this device.</p>
+      </div>
+      <a class="button button--secondary" href="index.html">← Back to tasks</a>
+    </section>
+
+    <!-- Bootstrap alert, shown by stats.js only when there are no tasks yet. -->
+    <div class="alert tasknest-alert" id="no-tasks-alert" role="status" hidden>
+      <span class="metric-icon metric-icon--total" aria-hidden="true">i</span>
+      <div>No tasks yet, so there is nothing to measure. <a href="index.html" class="alert-link">Add a task</a> or <a href="help.html#demo-data" class="alert-link">load sample tasks</a>.</div>
+    </div>
+
+    <!-- Row 1: completion rate (wide) and three small numbers. -->
+    <section class="row g-3" aria-label="Summary">
+      <div class="col-12 col-lg-6">
+        <article class="card tn-card h-100">
+          <div class="card-body">
+            <p class="tn-card-caption">COMPLETION RATE</p>
+            <p class="stat-big"><span id="completion-rate">0</span>%</p>
+            <div class="progress tn-progress" role="progressbar" aria-label="Completion rate" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="completion-progress">
+              <div class="progress-bar" id="completion-bar" style="width: 0%"></div>
+            </div>
+            <p class="tn-muted mt-2 mb-0"><span id="completed-of-total">0 of 0</span> tasks completed</p>
+          </div>
+        </article>
+      </div>
+      <div class="col-4 col-lg-2">
+        <article class="card tn-card h-100 text-center">
+          <div class="card-body">
+            <p class="tn-card-caption">TODAY</p>
+            <p class="stat-medium text-warning-emphasis" id="due-today-count">0</p>
+            <p class="tn-muted mb-0">due today</p>
+          </div>
+        </article>
+      </div>
+      <div class="col-4 col-lg-2">
+        <article class="card tn-card h-100 text-center">
+          <div class="card-body">
+            <p class="tn-card-caption">THIS WEEK</p>
+            <p class="stat-medium" id="due-week-count">0</p>
+            <p class="tn-muted mb-0">next 7 days</p>
+          </div>
+        </article>
+      </div>
+      <div class="col-4 col-lg-2">
+        <article class="card tn-card h-100 text-center">
+          <div class="card-body">
+            <p class="tn-card-caption">LATE</p>
+            <p class="stat-medium text-danger-emphasis" id="overdue-stat-count">0</p>
+            <p class="tn-muted mb-0">overdue</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Row 2: breakdowns built by stats.js with Bootstrap progress bars. -->
+    <section class="row g-3 mt-1" aria-label="Breakdown">
+      <div class="col-12 col-md-6">
+        <article class="card tn-card h-100">
+          <div class="card-body">
+            <h2 class="tn-card-title">By priority</h2>
+            <div id="priority-breakdown" class="d-grid gap-3"></div>
+          </div>
+        </article>
+      </div>
+      <div class="col-12 col-md-6">
+        <article class="card tn-card h-100">
+          <div class="card-body">
+            <h2 class="tn-card-title">By category</h2>
+            <div id="category-breakdown" class="d-grid gap-3"></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Row 3: two Bootstrap list groups. -->
+    <section class="row g-3 mt-1" aria-label="Task lists">
+      <div class="col-12 col-md-6">
+        <article class="card tn-card h-100">
+          <div class="card-body">
+            <h2 class="tn-card-title">Coming up <span class="badge rounded-pill tn-badge" id="upcoming-badge">0</span></h2>
+            <ul class="list-group list-group-flush tn-list" id="upcoming-list"></ul>
+          </div>
+        </article>
+      </div>
+      <div class="col-12 col-md-6">
+        <article class="card tn-card h-100">
+          <div class="card-body">
+            <h2 class="tn-card-title">Needs a look <span class="badge rounded-pill text-bg-danger" id="overdue-badge">0</span></h2>
+            <ul class="list-group list-group-flush tn-list" id="overdue-list"></ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <footer class="page-footer">
+      <span class="footer-mark" aria-hidden="true">✳</span>
+      <p>A little space for everything on your mind.</p>
+      <span class="local-note"><span aria-hidden="true">●</span> Saved on this device</span>
+    </footer>
+  </main>
+</body>
+</html>

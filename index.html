@@ -1,32 +1,52 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="light" data-bs-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#f4f7fb">
   <meta name="description" content="A simple, thoughtful task manager for study, work, and everyday life.">
   <title>TaskNest — Make room for what matters</title>
-  <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <!-- Bootstrap 5.3 first, then our own stylesheet so our design can override it. -->
+  <link rel="stylesheet" href="vendor/bootstrap/css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <!-- defer: the scripts run in this order after the HTML has been read. -->
+  <script src="vendor/bootstrap/js/bootstrap.bundle.min.js" defer></script>
+  <script src="js/common.js" defer></script>
+  <script src="js/tasks.js" defer></script>
 </head>
 <body>
-  <!-- The header contains the small brand mark and the saved theme control. -->
-  <header class="site-header">
-    <a class="brand" href="#main-content" aria-label="TaskNest home">
-      <span class="brand-mark" aria-hidden="true">
-        <svg viewBox="0 0 36 36" role="img">
-          <rect x="2" y="2" width="32" height="32" rx="11" fill="currentColor"></rect>
-          <path d="m10 18 5.1 5.1L26 12.5" fill="none" stroke="white" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path>
-        </svg>
-      </span>
-      <span class="brand-name">task<span>nest</span></span>
-    </a>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
 
-    <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false">
-      <span class="theme-toggle__icon" id="theme-icon" aria-hidden="true">☾</span>
-      <span id="theme-label">Dark mode</span>
-    </button>
-  </header>
+  <!-- Bootstrap navbar: shared by all four pages; it collapses into a menu button on small screens. -->
+  <nav class="navbar navbar-expand-md site-navbar sticky-top" aria-label="Main navigation">
+    <div class="container site-container">
+      <a class="navbar-brand brand" href="index.html" aria-label="TaskNest home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36">
+            <rect x="2" y="2" width="32" height="32" rx="11" fill="currentColor"></rect>
+            <path d="m10 18 5.1 5.1L26 12.5" fill="none" stroke="white" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path>
+          </svg>
+        </span>
+        <span class="brand-name">task<span>nest</span></span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#main-nav" aria-controls="main-nav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="main-nav">
+        <ul class="navbar-nav mx-md-auto">
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="index.html">Tasks</a></li>
+          <li class="nav-item"><a class="nav-link" href="stats.html">Statistics</a></li>
+          <li class="nav-item"><a class="nav-link" href="help.html">Help</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+        </ul>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false">
+          <span class="theme-toggle__icon" id="theme-icon" aria-hidden="true">☾</span>
+          <span id="theme-label">Dark mode</span>
+        </button>
+      </div>
+    </div>
+  </nav>
 
   <main class="page-shell" id="main-content">
     <!-- Intro and primary action make it easy to start a new task. -->
@@ -41,28 +61,36 @@
       </button>
     </section>
 
-    <!-- Dashboard values are calculated from the task list in JavaScript. -->
-    <section class="dashboard" aria-label="Task summary">
-      <article class="metric-card metric-card--total">
-        <div class="metric-topline"><span class="metric-icon metric-icon--total" aria-hidden="true">▤</span><span class="metric-caption">YOUR LIST</span></div>
-        <p class="metric-value" id="total-count">0</p>
-        <p class="metric-label">Total tasks</p>
-      </article>
-      <article class="metric-card metric-card--completed">
-        <div class="metric-topline"><span class="metric-icon metric-icon--completed" aria-hidden="true">✓</span><span class="metric-caption">DONE &amp; DUSTED</span></div>
-        <p class="metric-value" id="completed-count">0</p>
-        <p class="metric-label">Completed</p>
-      </article>
-      <article class="metric-card metric-card--pending">
-        <div class="metric-topline"><span class="metric-icon metric-icon--pending" aria-hidden="true">◷</span><span class="metric-caption">UP NEXT</span></div>
-        <p class="metric-value" id="pending-count">0</p>
-        <p class="metric-label">Pending</p>
-      </article>
-      <article class="metric-card metric-card--overdue">
-        <div class="metric-topline"><span class="metric-icon metric-icon--overdue" aria-hidden="true">!</span><span class="metric-caption">NEEDS A LOOK</span></div>
-        <p class="metric-value" id="overdue-count">0</p>
-        <p class="metric-label">Overdue</p>
-      </article>
+    <!-- Dashboard: a Bootstrap grid row. 2 cards per row on phones (col-6), 4 per row on large screens (col-lg-3). -->
+    <section class="dashboard row g-3" aria-label="Task summary">
+      <div class="col-6 col-lg-3">
+        <article class="metric-card metric-card--total h-100">
+          <div class="metric-topline"><span class="metric-icon metric-icon--total" aria-hidden="true">▤</span><span class="metric-caption">YOUR LIST</span></div>
+          <p class="metric-value" id="total-count">0</p>
+          <p class="metric-label">Total tasks</p>
+        </article>
+      </div>
+      <div class="col-6 col-lg-3">
+        <article class="metric-card metric-card--completed h-100">
+          <div class="metric-topline"><span class="metric-icon metric-icon--completed" aria-hidden="true">✓</span><span class="metric-caption">DONE &amp; DUSTED</span></div>
+          <p class="metric-value" id="completed-count">0</p>
+          <p class="metric-label">Completed</p>
+        </article>
+      </div>
+      <div class="col-6 col-lg-3">
+        <article class="metric-card metric-card--pending h-100">
+          <div class="metric-topline"><span class="metric-icon metric-icon--pending" aria-hidden="true">◷</span><span class="metric-caption">UP NEXT</span></div>
+          <p class="metric-value" id="pending-count">0</p>
+          <p class="metric-label">Pending</p>
+        </article>
+      </div>
+      <div class="col-6 col-lg-3">
+        <article class="metric-card metric-card--overdue h-100">
+          <div class="metric-topline"><span class="metric-icon metric-icon--overdue" aria-hidden="true">!</span><span class="metric-caption">NEEDS A LOOK</span></div>
+          <p class="metric-value" id="overdue-count">0</p>
+          <p class="metric-label">Overdue</p>
+        </article>
+      </div>
     </section>
 
     <!-- Search, filters, and sorting work together without changing saved tasks. -->
@@ -86,7 +114,7 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 4.2 4.2"></path></svg>
           <span class="visually-hidden">Search tasks by title</span>
           <input id="search-input" type="search" placeholder="Search your tasks..." autocomplete="off">
-          <kbd>/</kbd>
+          <kbd title="Press / to search">/</kbd>
         </label>
 
         <div class="filter-controls">
@@ -125,6 +153,7 @@
         <h3 id="empty-title">A fresh start.</h3>
         <p id="empty-copy">Your task list is clear. Add a task when you’re ready.</p>
         <button class="button button--secondary" id="empty-add-button" type="button">Add your first task</button>
+        <p class="empty-hint">Want to try it quickly? <a href="help.html#demo-data">Load sample tasks</a> from the Help page.</p>
       </div>
     </section>
 
@@ -135,7 +164,7 @@
     </footer>
   </main>
 
-  <!-- One reusable dialog handles both creating and editing tasks. -->
+  <!-- One reusable native <dialog> handles both creating and editing tasks. -->
   <dialog class="task-dialog" id="task-dialog" aria-labelledby="dialog-title">
     <div class="dialog-heading">
       <div>
@@ -145,6 +174,7 @@
       <button class="icon-button dialog-close" id="dialog-close" type="button" aria-label="Close task form">×</button>
     </div>
 
+    <!-- novalidate: JavaScript does the checking so the messages match our design. -->
     <form id="task-form" novalidate>
       <div class="form-field">
         <label for="task-title">Task title <span class="required-mark">*</span></label>
@@ -189,5 +219,24 @@
       </div>
     </form>
   </dialog>
+
+  <!-- Bootstrap modal: asks before a task is deleted. tasks.js opens it with bootstrap.Modal. -->
+  <div class="modal fade" id="delete-modal" tabindex="-1" aria-labelledby="delete-modal-title" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title fs-5" id="delete-modal-title">Delete this task?</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <p class="mb-0">“<strong id="delete-task-name"></strong>” will be removed. This cannot be undone.</p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Keep it</button>
+          <button type="button" class="btn btn-danger" id="confirm-delete-button">Delete task</button>
+        </div>
+      </div>
+    </div>
+  </div>
 </body>
 </html>

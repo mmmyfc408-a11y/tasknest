@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-bs-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f4f7fb">
+  <meta name="description" content="About the TaskNest project: idea, features, technologies and team.">
+  <title>About — TaskNest</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="vendor/bootstrap/css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="vendor/bootstrap/js/bootstrap.bundle.min.js" defer></script>
+  <script src="js/common.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Bootstrap navbar: shared by all four pages; it collapses into a menu button on small screens. -->
+  <nav class="navbar navbar-expand-md site-navbar sticky-top" aria-label="Main navigation">
+    <div class="container site-container">
+      <a class="navbar-brand brand" href="index.html" aria-label="TaskNest home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36">
+            <rect x="2" y="2" width="32" height="32" rx="11" fill="currentColor"></rect>
+            <path d="m10 18 5.1 5.1L26 12.5" fill="none" stroke="white" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path>
+          </svg>
+        </span>
+        <span class="brand-name">task<span>nest</span></span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#main-nav" aria-controls="main-nav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="main-nav">
+        <ul class="navbar-nav mx-md-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Tasks</a></li>
+          <li class="nav-item"><a class="nav-link" href="stats.html">Statistics</a></li>
+          <li class="nav-item"><a class="nav-link" href="help.html">Help</a></li>
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="about.html">About</a></li>
+        </ul>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false">
+          <span class="theme-toggle__icon" id="theme-icon" aria-hidden="true">☾</span>
+          <span id="theme-label">Dark mode</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+
+  <main class="page-shell" id="main-content">
+    <section class="page-intro" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> ABOUT THE PROJECT</p>
+        <h1 id="page-title">Small tasks, <span>clear mind.</span></h1>
+        <p class="intro-copy">TaskNest is a front-end web application for students who juggle lectures, assignments, work and personal errands. It keeps every task in one calm place and shows what needs attention first.</p>
+      </div>
+    </section>
+
+    <!-- Features: a Bootstrap grid with row-cols. 1 column on phones, 2 on tablets, 3 on desktops. -->
+    <section aria-labelledby="features-title">
+      <h2 class="tn-section-title" id="features-title">What it can do</h2>
+      <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-3">
+        <div class="col"><article class="card tn-card tn-feature h-100"><div class="card-body"><span class="metric-icon metric-icon--total" aria-hidden="true">+</span><h3>Add and edit</h3><p>One form for adding and editing, with clear messages when a title or date is missing.</p></div></article></div>
+        <div class="col"><article class="card tn-card tn-feature h-100"><div class="card-body"><span class="metric-icon metric-icon--completed" aria-hidden="true">✓</span><h3>Complete and delete</h3><p>Tick tasks off, undo with one click, and confirm before anything is deleted.</p></div></article></div>
+        <div class="col"><article class="card tn-card tn-feature h-100"><div class="card-body"><span class="metric-icon metric-icon--pending" aria-hidden="true">⌕</span><h3>Search, filter, sort</h3><p>Find tasks by title, status, priority or category and order them by date or priority.</p></div></article></div>
+        <div class="col"><article class="card tn-card tn-feature h-100"><div class="card-body"><span class="metric-icon metric-icon--overdue" aria-hidden="true">!</span><h3>Due-date alerts</h3><p>Overdue tasks get a red edge and tasks due today an amber one, so nothing slips.</p></div></article></div>
+        <div class="col"><article class="card tn-card tn-feature h-100"><div class="card-body"><span class="metric-icon metric-icon--total" aria-hidden="true">▤</span><h3>Live statistics</h3><p>A dashboard and a statistics page with completion rate and progress bars.</p></div></article></div>
+        <div class="col"><article class="card tn-card tn-feature h-100"><div class="card-body"><span class="metric-icon metric-icon--completed" aria-hidden="true">☾</span><h3>Saved and themed</h3><p>Tasks and the light or dark theme are saved in the browser and survive a refresh.</p></div></article></div>
+      </div>
+    </section>
+
+    <div class="row g-3 mt-4">
+      <!-- Technologies -->
+      <section class="col-12 col-lg-6" aria-labelledby="tech-title">
+        <article class="card tn-card h-100">
+          <div class="card-body">
+            <h2 class="tn-card-title" id="tech-title">Built with</h2>
+            <ul class="list-group list-group-flush tn-list">
+              <li class="list-group-item d-flex justify-content-between align-items-center">HTML5 <span class="badge rounded-pill tn-badge">structure</span></li>
+              <li class="list-group-item d-flex justify-content-between align-items-center">CSS3 (variables, flexbox, grid, media queries) <span class="badge rounded-pill tn-badge">design</span></li>
+              <li class="list-group-item d-flex justify-content-between align-items-center">Bootstrap 5.3 <span class="badge rounded-pill tn-badge">layout &amp; components</span></li>
+              <li class="list-group-item d-flex justify-content-between align-items-center">JavaScript (ES6+) <span class="badge rounded-pill tn-badge">behaviour</span></li>
+              <li class="list-group-item d-flex justify-content-between align-items-center">localStorage (Web Storage API) <span class="badge rounded-pill tn-badge">saving</span></li>
+            </ul>
+          </div>
+        </article>
+      </section>
+
+      <!-- Team table: the four team members and their student IDs. -->
+      <section class="col-12 col-lg-6" aria-labelledby="team-title">
+        <article class="card tn-card h-100">
+          <div class="card-body">
+            <h2 class="tn-card-title" id="team-title">The team</h2>
+            <div class="table-responsive">
+              <table class="table tn-table align-middle mb-0">
+                <thead><tr><th scope="col">#</th><th scope="col">Name</th><th scope="col">Student ID</th></tr></thead>
+                <tbody>
+                  <tr><td>1</td><td>Mahmoud Ahmed Farouk</td><td>24030114</td></tr>
+                  <tr><td>2</td><td>Mostafa Ahmed Rayad</td><td>24030102</td></tr>
+                  <tr><td>3</td><td>Yousef Mohamed Abdelraouf</td><td>24030311</td></tr>
+                  <tr><td>4</td><td>Yousef Mohamed Mohamed Yousef</td><td>24030306</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="small tn-muted mt-3 mb-0">CF311 Web Application Development · Faculty of Computers and Information Technology</p>
+          </div>
+        </article>
+      </section>
+    </div>
+
+    <footer class="page-footer">
+      <span class="footer-mark" aria-hidden="true">✳</span>
+      <p>A little space for everything on your mind.</p>
+      <span class="local-note"><span aria-hidden="true">●</span> Saved on this device</span>
+    </footer>
+  </main>
+</body>
+</html>
